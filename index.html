@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Juan Erasmo – IT Consulting & Security Solutions</title>
+  <meta name="description" content="Desarrollo de software, infraestructura y seguridad informática. Azure/OCI, PCI DSS, soluciones a la medida." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <strong>Juan Erasmo</strong>
+        <span>IT Consulting & Security Solutions</span>
+      </div>
+
+      <button class="burger" aria-label="Menu" onclick="toggleMenu()">
+        ☰
+      </button>
+
+      <nav class="menu" aria-label="Primary navigation">
+        <a href="#home">Inicio</a>
+        <a href="#about">Sobre mí</a>
+        <a href="#services">Servicios</a>
+        <a href="#packages">Paquetes</a>
+        <a href="#experience">Experiencia</a>
+        <a href="#process">Modelo</a>
+        <a href="#testimonials">Testimonios</a>
+        <a href="#contact">Contacto</a>
+      </nav>
+
+      <div class="lang">
+        <a href="index.html">ES</a>
+        <a href="en.html">EN</a>
+      </div>
+    </div>
+
+    <div class="container mobile-panel" id="mobilePanel">
+      <a href="#home" onclick="toggleMenu(false)">Inicio</a>
+      <a href="#about" onclick="toggleMenu(false)">Sobre mí</a>
+      <a href="#services" onclick="toggleMenu(false)">Servicios</a>
+      <a href="#packages" onclick="toggleMenu(false)">Paquetes</a>
+      <a href="#experience" onclick="toggleMenu(false)">Experiencia</a>
+      <a href="#process" onclick="toggleMenu(false)">Modelo</a>
+      <a href="#testimonials" onclick="toggleMenu(false)">Testimonios</a>
+      <a href="#contact" onclick="toggleMenu(false)">Contacto</a>
+      <div class="mobile-lang">
+        <a href="index.html">ES</a>
+        <a href="en.html">EN</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero" id="home">
+    <div class="container">
+      <h1>Soluciones tecnológicas seguras, escalables y a la medida para entornos regulados.</h1>
+      <p>
+        Consultoría integral en <strong>Desarrollo de Software</strong>, <strong>Infraestructura</strong> y
+        <strong>Seguridad Informática</strong>, con enfoque en sectores regulados (p. ej., PCI DSS) y plataformas
+        transaccionales de alto volumen.
+      </p>
+
+      <div class="kpi">
+        <span class="pill">+10k transacciones/mes</span>
+        <span class="pill">Clientes anónimos</span>
+        <span class="pill">Pagos embebibles</span>
+        <span class="pill">Batch & recurrencias</span>
+        <span class="pill">Migraciones cloud</span>
+        <span class="pill">SLA</span>
+      </div>
+
+      <div class="cta">
+        <a class="btn primary" href="#contact">Solicitar una reunión</a>
+        <a class="btn ghost" href="#packages">Ver paquetes</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="about">
+    <div class="container">
+      <h2>Sobre mí</h2>
+      <p>
+        Consultor independiente con <strong>12+ años</strong> de experiencia. Construyo y aseguro soluciones críticas
+        para organizaciones que requieren continuidad operativa, cumplimiento y escalabilidad.
+      </p>
+
+      <div class="badges">
+        <span class="badge">.NET</span><span class="badge">Node.js</span><span class="badge">React</span><span class="badge">Angular</span>
+        <span class="badge">SQL Server</span><span class="badge">Golang</span><span class="badge">Python</span>
+        <span class="badge">Azure</span><span class="badge">OCI</span><span class="badge">PCI DSS</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <h2>Servicios</h2>
+      <p>Desarrollo, infraestructura y seguridad en un solo proveedor.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Desarrollo de Software</h3>
+          <p>Plataformas a la medida, APIs, microservicios, integraciones, automatización y reportes.</p>
+          <ul class="list">
+            <li>Aplicaciones web empresariales</li>
+            <li>APIs REST, integraciones ERP/CRM y pasarelas</li>
+            <li>Dashboards y reportes ejecutivos</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Infraestructura</h3>
+          <p>Migraciones a Azure/OCI, arquitectura HA/DR, redes, backups y DevOps/CI-CD.</p>
+          <ul class="list">
+            <li>Migraciones Windows Server → Azure/OCI</li>
+            <li>VPN, firewalls, routing y segmentación</li>
+            <li>Backups, parches y continuidad</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Seguridad</h3>
+          <p>Hardening, vulnerabilidades, SIEM/monitoreo, políticas y cumplimiento (PCI DSS).</p>
+          <ul class="list">
+            <li>Remediación de hallazgos y hardening</li>
+            <li>Monitoreo y respuesta inicial</li>
+            <li>Políticas y concienciación</li>
+          </ul>
+        </div>
+
+        <div class="card wide">
+          <h3>Mantenimiento & SLA</h3>
+          <p>
+            Contratos mensuales con SLA: soporte correctivo/evolutivo, mantenimiento preventivo, releases y
+            acompañamiento de auditorías cuando aplica.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="packages">
+    <div class="container">
+      <h2>Paquetes de Servicio</h2>
+      <p>Tres opciones claras para iniciar. Ajusto el alcance a tu operación y prioridades.</p>
+
+      <div class="grid pricing">
+        <div class="card">
+          <div class="tag">Starter</div>
+          <h3>Basic</h3>
+          <p>Ideal para soporte y mejoras continuas.</p>
+          <div class="price"><strong>Retainer mensual (desde)</strong><span> · según alcance</span></div>
+          <div class="hr"></div>
+          <ul class="features">
+            <li>Soporte correctivo</li>
+            <li>Pequeñas mejoras</li>
+            <li>Monitoreo básico</li>
+            <li>Reporte mensual</li>
+            <li>Canal de tickets/email</li>
+          </ul>
+          <div class="actions">
+            <a class="btn dark" href="#contact">Empezar</a>
+            <a class="btn outline" href="#services">Ver alcance</a>
+          </div>
+        </div>
+
+        <div class="card highlight">
+          <div class="tag">Más popular</div>
+          <h3>Pro</h3>
+          <p>Para operaciones con continuidad y despliegues frecuentes.</p>
+          <div class="price"><strong>Contrato con SLA (desde)</strong><span> · según alcance</span></div>
+          <div class="hr"></div>
+          <ul class="features">
+            <li>Todo en Basic</li>
+            <li>SLA (tiempos de respuesta)</li>
+            <li>Backups/patching (si aplica)</li>
+            <li>CI/CD y releases programados</li>
+            <li>Revisión de seguridad periódica</li>
+          </ul>
+          <div class="actions">
+            <a class="btn dark" href="#contact">Empezar</a>
+            <a class="btn outline" href="#services">Ver alcance</a>
+          </div>
+        </div>
+
+        <div class="card highlight">
+          <div class="tag">Regulado</div>
+          <h3>Enterprise</h3>
+          <p>Para entornos regulados y plataformas críticas.</p>
+          <div class="price"><strong>SLA avanzado (a medida)</strong><span> · según alcance</span></div>
+          <div class="hr"></div>
+          <ul class="features">
+            <li>Todo en Pro</li>
+            <li>Soporte de auditorías (PCI DSS)</li>
+            <li>Hardening y controles continuos</li>
+            <li>Monitoreo/SIEM (según herramientas)</li>
+            <li>Arquitectura HA/DR y continuidad</li>
+          </ul>
+          <div class="actions">
+            <a class="btn dark" href="#contact">Empezar</a>
+            <a class="btn outline" href="#services">Ver alcance</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="note">
+        Si prefieres un modelo “proyecto puntual”, también lo manejo (alcance definido + entregables claros).
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="container">
+      <h2>Experiencia</h2>
+      <p>
+        Caso destacado: empresa financiera (anónima) operando con <strong>+10,000 transacciones mensuales</strong>,
+        con automatización de procesos y reducción de costos, fortaleciendo controles de seguridad y preparación para auditorías.
+      </p>
+      <ul class="list">
+        <li>Plataforma de tecleo y validación de transacciones e-commerce</li>
+        <li>Plataforma de pagos embebible y standalone</li>
+        <li>Pagos por lotes y recurrencias</li>
+        <li>Migraciones Windows Server → Azure y OCI</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="process">
+    <div class="container">
+      <h2>Modelo de trabajo</h2>
+      <div class="grid">
+        <div class="card"><h3>1. Descubrimiento</h3><p>Objetivos, alcance, riesgos y prioridades.</p></div>
+        <div class="card"><h3>2. Diseño</h3><p>Arquitectura, flujos y controles de seguridad.</p></div>
+        <div class="card"><h3>3. Implementación</h3><p>Desarrollo/configuración, CI/CD y evidencias.</p></div>
+        <div class="card"><h3>4. Validación</h3><p>Pruebas, checklist de seguridad y documentación.</p></div>
+        <div class="card wide"><h3>5. Soporte</h3><p>SLA, mantenimiento y mejora continua.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="testimonials">
+    <div class="container">
+      <h2>Testimonios</h2>
+      <p>Referencias disponibles bajo solicitud (según acuerdos de confidencialidad).</p>
+      <div class="grid">
+        <div class="card"><p class="quote">“Aportó orden, automatización y controles que elevaron la estabilidad del servicio.”</p><div class="hr"></div><p class="tiny">Cliente anónimo – Sector financiero</p></div>
+        <div class="card"><p class="quote">“Excelente comunicación y entregas a la medida. Se nota la experiencia en entornos regulados.”</p><div class="hr"></div><p class="tiny">Cliente anónimo – Servicios</p></div>
+        <div class="card"><p class="quote">“Migración cloud sin interrupciones críticas y con mejoras de seguridad.”</p><div class="hr"></div><p class="tiny">Cliente anónimo – Tecnología</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <h2>Contacto</h2>
+      <p>Escríbeme y coordinamos una llamada. Respondo con propuesta y próximos pasos.</p>
+
+      <!-- Formulario sin backend: abre cliente de correo -->
+      <form class="card" action="mailto:Juan.Erasmo.Rivera@gmail.com" method="post" enctype="text/plain">
+        <div class="form">
+          <div class="field">
+            <label>Nombre</label>
+            <input name="name" required placeholder="Nombre" />
+          </div>
+          <div class="field">
+            <label>Correo</label>
+            <input type="email" name="email" required placeholder="Correo" />
+          </div>
+          <div class="field">
+            <label>Empresa</label>
+            <input name="company" placeholder="Empresa" />
+          </div>
+          <div class="field">
+            <label>Tipo de servicio</label>
+            <select name="service_type">
+              <option value="Basic">Basic</option>
+              <option value="Pro">Pro</option>
+              <option value="Enterprise">Enterprise</option>
+              <option value="Project">Proyecto puntual</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label>Qué necesitas</label>
+            <input name="need" placeholder="Ej: Migración a Azure / Auditoría PCI / Desarrollo plataforma" />
+          </div>
+          <div class="field full">
+            <label>Mensaje</label>
+            <textarea name="message" required placeholder="Describe el objetivo, fecha deseada y contexto"></textarea>
+          </div>
+
+          <div class="field full">
+            <div class="form-actions">
+              <button class="btn dark" type="submit">Enviar</button>
+              <a class="btn outline" href="mailto:Juan.Erasmo.Rivera@gmail.com">Enviar correo directo</a>
+            </div>
+            <div class="note">
+              Si prefieres, también puedes escribir directamente a
+              <a href="mailto:Juan.Erasmo.Rivera@gmail.com"><strong>Juan.Erasmo.Rivera@gmail.com</strong></a>.
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="grid" style="margin-top:16px">
+        <div class="card wide">
+          <h3>Datos</h3>
+          <p><strong>Email:</strong> Juan.Erasmo.Rivera@gmail.com<br/>
+          <strong>Ubicación:</strong> Distrito Nacional, República Dominicana</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <small>© Juan Erasmo – IT Consulting & Security Solutions</small>
+      <small>Disponibilidad local e internacional. Proyectos, retainer y SLAs a la medida.</small>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu(force){
+      const panel = document.getElementById('mobilePanel');
+      const show = (typeof force === 'boolean') ? force : !panel.classList.contains('show');
+      panel.classList.toggle('show', show);
+    }
+  </script>
+
+<canvas id="jeCanvas" aria-hidden="true"></canvas>
+
+<script>
+(function () {
+  const canvas = document.getElementById("jeCanvas");
+  const ctx = canvas.getContext("2d", { alpha: true });
+
+  // ===== CONFIG =====
+  const TEXT = "{JE}";
+  const NAVY = "#0D1F50";
+  const WHITE = "#FFFFFF";
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+  // Sections treated as "dark" -> JE turns white over them
+  const DARK_SELECTORS = [".hero"];
+
+  // Smaller logos
+  const SIZE_MIN = 10;
+  const SIZE_MAX = 16;
+
+  // Idle vs active speeds (pixels per second-ish)
+  const IDLE_SPEED = 2;      // very slow when no interaction
+  const ACTIVE_SPEED = 10;   // faster when interacting
+
+  // How quickly it returns to idle after interaction
+  const ACTIVITY_DECAY = 0.92; // closer to 1 = slower decay
+
+  // Mouse repel
+  const REPEL_RADIUS = 110;   // px
+  const REPEL_FORCE = 85;     // strength
+
+  // Parallax amount
+  const PARALLAX = 0.20;      // 0.15–0.30 feels good
+
+  // ===== STATE =====
+  let W = 0, H = 0;
+  let logos = [];
+  let lastT = performance.now();
+  let activity = 0;         // 0..1
+  let scrollKick = 0;       // 0..1 (shake/boost)
+  let mouse = { x: -9999, y: -9999, active: false };
+  let scrollY = window.scrollY;
+
+  function rand(min, max) { return Math.random() * (max - min) + min; }
+
+  function resize() {
+    W = Math.floor(window.innerWidth);
+    H = Math.floor(window.innerHeight);
+
+    canvas.style.width = W + "px";
+    canvas.style.height = H + "px";
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    const count = Math.max(18, Math.min(52, Math.floor((W * H) / 45000)));
+    logos = Array.from({ length: count }, () => makeLogo());
+  }
+
+  function makeLogo() {
+    const size = rand(SIZE_MIN, SIZE_MAX);
+    const angle = rand(0, Math.PI * 2);
+    return {
+      x: rand(0, W),
+      y: rand(0, H),
+      // tiny directional drift; actual speed controlled by IDLE/ACTIVE below
+      dx: Math.cos(angle),
+      dy: Math.sin(angle),
+      size,
+      rot: rand(-8, 8) * Math.PI / 180,
+      vr: rand(-10, 10) / 6000,
+      alpha: rand(0.07, 0.16),
+      // per-logo parallax offset factor
+      p: rand(0.4, 1.0)
+    };
+  }
+
+  function isDarkAtViewportY(y) {
+  const x = Math.floor(W / 2);
+
+  const topbar = document.querySelector(".topbar");
+  const barH = topbar ? topbar.getBoundingClientRect().height : 78;
+
+  // evita probar dentro del menu fijo
+  const safeY = Math.max(y, barH + 10);
+
+  let el = document.elementFromPoint(x, safeY);
+  if (!el) return false;
+
+  // por si el navegador devuelve el canvas, prueba un poco más abajo
+  if (el.id === "jeCanvas") {
+    el = document.elementFromPoint(x, Math.min(H - 1, safeY + 30));
+    if (!el) return false;
+  }
+
+  return DARK_SELECTORS.some(sel => el.closest(sel));
+}
+
+
+
+  // ===== INPUT EVENTS =====
+  let lastScrollY = window.scrollY;
+  window.addEventListener("scroll", () => {
+    const dy = Math.abs(window.scrollY - lastScrollY);
+    lastScrollY = window.scrollY;
+    scrollY = window.scrollY;
+
+    // Trigger activity + kick (shake)
+    activity = Math.min(1, activity + Math.min(0.35, dy / 900));
+    scrollKick = Math.min(1.2, scrollKick + Math.min(0.6, dy / 700));
+  }, { passive: true });
+
+  window.addEventListener("pointermove", (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+    mouse.active = true;
+    activity = Math.min(1, activity + 0.08);
+  }, { passive: true });
+
+  window.addEventListener("pointerleave", () => {
+    mouse.active = false;
+  });
+
+  window.addEventListener("pointerdown", () => {
+    activity = Math.min(1, activity + 0.25);
+    scrollKick = Math.min(1.2, scrollKick + 0.35);
+  }, { passive: true });
+
+  // ===== ANIMATION =====
+  function step(t) {
+    const dt = Math.min(0.05, (t - lastT) / 1000);
+    lastT = t;
+
+    // decay activity/kick back to idle
+    activity *= Math.pow(ACTIVITY_DECAY, dt * 60);
+    if (activity < 0.001) activity = 0;
+
+    scrollKick *= Math.pow(0.80, dt * 60);
+    if (scrollKick < 0.001) scrollKick = 0;
+
+    // Interpolated speed: idle -> active
+    const speed = IDLE_SPEED + (ACTIVE_SPEED - IDLE_SPEED) * activity;
+
+    ctx.clearRect(0, 0, W, H);
+
+    for (const L of logos) {
+      // Parallax: use scrollY and per-logo factor, but apply only visually
+      const py = -(scrollY * PARALLAX * L.p) % (H + 200);
+
+      // Repel from mouse (viewport coords)
+      let rx = 0, ry = 0;
+      if (mouse.active) {
+        const dx = (L.x - mouse.x);
+        const dy = (L.y - mouse.y);
+        const dist = Math.hypot(dx, dy);
+        if (dist < REPEL_RADIUS && dist > 0.001) {
+          const f = (1 - dist / REPEL_RADIUS) * (REPEL_FORCE / 60);
+          rx = (dx / dist) * f;
+          ry = (dy / dist) * f;
+        }
+      }
+
+      // Movement (slow at idle, faster on activity)
+      L.x += (L.dx * speed + rx) * 60 * dt;
+      L.y += (L.dy * speed + ry) * 60 * dt;
+
+      // Shake/jitter on kick
+      const jx = scrollKick ? rand(-1, 1) * scrollKick * 4 : 0;
+      const jy = scrollKick ? rand(-1, 1) * scrollKick * 4 : 0;
+
+      // Small rotation
+      L.rot += L.vr * (1 + activity * 2.0) * (dt * 1000);
+
+      // Bounce
+      const pad = 60;
+      if (L.x < -pad) { L.x = -pad; L.dx *= -1; }
+      if (L.x > W + pad) { L.x = W + pad; L.dx *= -1; }
+      if (L.y < -pad) { L.y = -pad; L.dy *= -1; }
+      if (L.y > H + pad) { L.y = H + pad; L.dy *= -1; }
+
+      // Determine color at draw position (use y + small parallax)
+      let drawY = L.y + py;
+if (drawY < -80) drawY = H + (drawY % (H + 160));
+if (drawY > H + 80) drawY = drawY % (H + 160) - 80;
+
+      const dark = isDarkAtViewportY(Math.max(0, Math.min(H - 1, drawY)));
+      const color = dark ? WHITE : NAVY;
+
+      ctx.save();
+      ctx.translate(L.x + jx, drawY + jy);
+      ctx.rotate(L.rot);
+
+      ctx.globalAlpha = L.alpha;
+      ctx.font = `700 ${L.size}px system-ui, -apple-system, Segoe UI, Roboto, Arial`;
+      ctx.fillStyle = color;
+
+      // Subtle stroke to help readability
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = dark ? "rgba(255,255,255,0.14)" : "rgba(13,31,80,0.10)";
+
+      ctx.strokeText(TEXT, 0, 0);
+      ctx.fillText(TEXT, 0, 0);
+
+      ctx.restore();
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  function init() {
+    // fixed behind everything
+    canvas.style.position = "fixed";
+    canvas.style.inset = "0";
+    canvas.style.zIndex = "0";
+    canvas.style.pointerEvents = "none";
+
+
+    resize();
+    requestAnimationFrame(step);
+  }
+
+  window.addEventListener("resize", resize, { passive: true });
+  init();
+})();
+</script>
+
+<script>
+  // ===== Sticky menu + Active section highlight + Active language =====
+  (function () {
+    const sectionIds = ["home","about","services","packages","experience","process","testimonials","contact"];
+
+    const navLinks = Array.from(document.querySelectorAll('a[href^="#"]'));
+    const mobilePanel = document.getElementById("mobilePanel");
+
+    function setActiveLinkById(id){
+      navLinks.forEach(a => {
+        const href = a.getAttribute("href");
+        const active = href === "#" + id;
+        a.classList.toggle("active", active);
+        if (active) a.setAttribute("aria-current","page");
+        else a.removeAttribute("aria-current");
+      });
+    }
+
+    // Detect current section via IntersectionObserver
+    const sections = sectionIds
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver((entries) => {
+      // Pick the most visible intersecting section
+      const visible = entries
+        .filter(e => e.isIntersecting)
+        .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+      if (visible && visible.target && visible.target.id) {
+        setActiveLinkById(visible.target.id);
+      }
+    }, {
+      root: null,
+      threshold: [0.2, 0.35, 0.5, 0.65]
+    });
+
+    sections.forEach(sec => observer.observe(sec));
+
+    // If user clicks link, mark active immediately
+    navLinks.forEach(a => {
+      a.addEventListener("click", () => {
+        const id = (a.getAttribute("href") || "").replace("#","");
+        if (sectionIds.includes(id)) setActiveLinkById(id);
+      });
+    });
+
+    // Language active state (based on filename)
+    const isEN = /(^|\/)en\.html(\?|#|$)/i.test(location.pathname);
+    const langLinks = Array.from(document.querySelectorAll('.lang a, .mobile-lang a'));
+    langLinks.forEach(a => {
+      const toEN = (a.getAttribute("href") || "").toLowerCase().includes("en.html");
+      const active = isEN ? toEN : !toEN; // if EN page => EN active; else ES active
+      a.classList.toggle("active", active);
+    });
+
+    // Optional: close mobile menu when scrolling a lot
+    window.addEventListener("scroll", () => {
+      if (mobilePanel && mobilePanel.classList.contains("show")) {
+        // keep it open if you prefer; comment next line to keep open
+        // mobilePanel.classList.remove("show");
+      }
+    }, { passive: true });
+  })();
+</script>
+
+<script>
+(function () {
+  const sectionIds = ["home","about","services","packages","experience","process","testimonials","contact"];
+  const links = Array.from(document.querySelectorAll('.menu a[href^="#"], .mobile-panel a[href^="#"]'));
+  const topbar = document.querySelector(".topbar");
+
+  function setActive(id){
+    links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+  }
+
+  // 1) Idioma activo
+  const isEN = /(^|\/)en\.html(\?|#|$)/i.test(location.pathname);
+  document.querySelectorAll(".lang a, .mobile-lang a").forEach(a => {
+    const toEN = (a.getAttribute("href") || "").toLowerCase().includes("en.html");
+    a.classList.toggle("active", isEN ? toEN : !toEN);
+  });
+
+  // 2) Active section by "probe line" (stable, no bouncing)
+  const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+
+  function computeActive(){
+    const barH = topbar ? topbar.getBoundingClientRect().height : 78;
+    const probeY = Math.min(window.innerHeight - 1, Math.max(1, barH + 12));
+    const el = document.elementFromPoint(Math.floor(window.innerWidth/2), probeY);
+    if (!el) return;
+
+    const sec = sections.find(s => el.closest("#" + s.id));
+    if (sec) setActive(sec.id);
+  }
+
+  window.addEventListener("scroll", computeActive, { passive: true });
+  window.addEventListener("resize", computeActive, { passive: true });
+  computeActive();
+})();
+</script>
+
+
+</body>
+</html>

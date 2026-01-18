@@ -1,0 +1,531 @@
+:root{
+  --navy:#0D1F50;
+  --navy2:#1F3C88;
+  --bg:#F4F6FA;
+  --text:#111827;
+  --muted:#4b5563;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 12px 28px rgba(0,0,0,.10);
+  --shadow2:0 10px 20px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+a{color:inherit;text-decoration:none}
+.container{max-width:1120px;margin:0 auto;padding:0 18px;}
+
+/* Top bar */
+.topbar{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  /* un poco de transparencia para que se vea el canvas detrás */
+  background: rgba(13, 31, 80, 0.92);
+  backdrop-filter: blur(6px);
+}
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 0;
+  gap:12px;
+}
+.brand{display:flex;flex-direction:column;gap:2px;min-width:220px}
+.brand strong{font-size:15px;letter-spacing:.2px}
+.brand span{font-size:12px;opacity:.9}
+.menu{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.menu a{
+  font-size:13px;
+  opacity:.95;
+  padding:8px 10px;
+  border-radius:12px;
+  white-space:nowrap;
+}
+.menu a:hover{background:rgba(255,255,255,.12)}
+.lang{display:flex;gap:10px;align-items:center;flex:0 0 auto}
+.lang a{
+  border:1px solid rgba(255,255,255,.35);
+  padding:6px 10px;
+  border-radius:12px;
+  font-size:12px;
+}
+/* 2) Active menu item */
+.menu a.active,
+.mobile-panel a.active{
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.22);
+}
+/* 3) Active language (ES/EN) */
+.lang a.active,
+.mobile-lang a.active{
+  background: rgba(255,255,255,0.18);
+  border-color: rgba(255,255,255,0.45);
+  font-weight: 800;
+}
+/* 4) Let the JE canvas show through HERO and FOOTER */
+.hero{
+  /* antes era sólido; ahora semi-transparente para que el canvas se vea */
+  background: linear-gradient(
+    110deg,
+    rgba(13,31,80),
+    rgba(31,60,136)
+  );
+}
+
+.footer{
+  /* antes era sólido; ahora semi-transparente */
+  background: rgba(11,23,60,0.92);
+  backdrop-filter: blur(4px);
+}
+
+/* Mobile nav */
+.burger{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:40px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.28);
+  background:transparent;
+  color:#fff;
+  cursor:pointer;
+}
+.mobile-panel{
+  display:none;
+  padding:10px 0 16px;
+  border-top:1px solid rgba(255,255,255,.16);
+}
+.mobile-panel.show{display:block}
+.mobile-panel a{
+  display:block;
+  padding:10px 12px;
+  border-radius:12px;
+}
+.mobile-panel a:hover{background:rgba(255,255,255,.10)}
+.mobile-lang{display:flex;gap:10px;padding:8px 12px}
+
+/* Hero */
+.hero{
+  padding:64px 0;
+  background:linear-gradient(110deg,var(--navy),var(--navy2));
+  color:#fff;
+}
+.hero h1{
+  margin:0 0 10px;
+  font-size:36px;
+  letter-spacing:.2px;
+  line-height:1.15;
+}
+.hero p{
+  margin:0 0 18px;
+  max-width:860px;
+  opacity:.96;
+  line-height:1.55;
+  font-size:16px;
+}
+
+.kpi{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.pill{
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.18);
+  padding:8px 10px;
+  border-radius:999px;
+  font-size:12px;
+  color:#fff;
+}
+
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:12px 14px;
+  border-radius:14px;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+  border:none;
+}
+.btn.primary{background:#fff;color:var(--navy)}
+.btn.ghost{border:1px solid rgba(255,255,255,.35);color:#fff;background:transparent}
+.btn.dark{background:var(--navy);color:#fff}
+.btn.outline{border:1px solid rgba(13,31,80,.25);background:transparent;color:var(--navy)}
+.btn:hover{filter:brightness(.98)}
+
+/* Sections */
+.section{padding:52px 0}
+.section h2{margin:0 0 12px;color:var(--navy);font-size:26px}
+.section p{margin:0;color:var(--muted);line-height:1.65}
+
+/* Grid cards */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:18px}
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:18px;
+  box-shadow:var(--shadow2);
+  border:1px solid rgba(13,31,80,.08);
+  grid-column:span 4;
+}
+.card.wide{grid-column:span 12}
+.card h3{margin:0 0 8px;color:var(--navy);font-size:18px}
+.card p{margin:0;color:var(--muted);line-height:1.6}
+.card .tiny{font-size:12px;color:var(--muted);margin:0}
+.card.highlight{
+  border:1px solid rgba(13,31,80,.25);
+  box-shadow:var(--shadow);
+}
+
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.badge{
+  background:#fff;
+  border:1px solid rgba(13,31,80,.12);
+  padding:8px 10px;
+  border-radius:14px;
+  font-size:12px;
+}
+
+.list{margin:10px 0 0;padding-left:18px;color:var(--muted);line-height:1.65}
+.hr{height:1px;background:rgba(13,31,80,.10);margin:18px 0}
+
+/* Pricing */
+.pricing{margin-top:18px}
+.tag{
+  display:inline-block;
+  background:rgba(13,31,80,.07);
+  border:1px solid rgba(13,31,80,.12);
+  color:var(--navy);
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:800;
+  margin-bottom:10px;
+}
+.price{display:flex;align-items:baseline;gap:6px;margin:8px 0 12px}
+.price strong{font-size:18px;color:var(--navy)}
+.price span{font-size:12px;color:var(--muted)}
+.features{margin:10px 0 0;padding-left:18px;color:var(--muted);line-height:1.65}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.note{font-size:12px;color:var(--muted);margin-top:14px}
+
+/* Form */
+.form{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;margin-top:14px}
+.field{grid-column:span 6}
+.field.full{grid-column:span 12}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+input,textarea,select{
+  width:100%;
+  padding:12px 12px;
+  border-radius:14px;
+  border:1px solid rgba(13,31,80,.18);
+  background:#fff;
+  color:var(--text);
+  outline:none;
+}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus,select:focus{
+  border-color:rgba(13,31,80,.45);
+  box-shadow:0 0 0 4px rgba(13,31,80,.10)
+}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Footer */
+.footer{background:#0b173c;color:#fff;padding:22px 0}
+.footer small{opacity:.86;line-height:1.5;display:block}
+
+/* Responsive */
+@media (max-width: 980px){
+  .brand{min-width:auto}
+  .menu{display:none}
+  .burger{display:inline-flex}
+  .hero h1{font-size:30px}
+  .hero{padding:56px 0}
+  .card{grid-column:span 12}
+}
+@media (max-width: 720px){
+  .field{grid-column:span 12}
+  .hero h1{font-size:28px}
+}
+/* Canvas behind content but visible through translucent areas */
+#jeCanvas{
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background: transparent !important;
+}
+
+
+/* Ensure content stays above the background canvas */
+body > *:not(#jeCanvas){ position: relative; z-index: 1; }
+#jeCanvas { z-index: 0; }
+
+/* ===== TOPBAR FIXED (always visible + readable) ===== */
+:root{
+  --navy:#0D1F50;
+  --navy2:#1F3C88;
+  --footer:#0b173c;
+  --white:#fff;
+}
+
+.topbar{
+  position: fixed;          /* <- esto no falla */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: rgba(13,31,80,0.94);   /* suficientemente oscuro para leer */
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 24px rgba(0,0,0,.16);
+}
+
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding: 14px 0;
+}
+
+.brand strong{color: #fff}
+.brand span{color: rgba(255,255,255,.9)}
+
+.menu a,
+.lang a{
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,.45); /* mejora legibilidad */
+}
+
+/* Active nav item */
+.menu a.active,
+.mobile-panel a.active{
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+/* Active language */
+.lang a.active,
+.mobile-lang a.active{
+  background: rgba(255,255,255,0.18);
+  border-color: rgba(255,255,255,0.55);
+  font-weight: 800;
+}
+
+/* IMPORTANT: make space for fixed topbar */
+body{ padding-top: 72px; } /* ajusta si tu topbar es más alta */
+
+/* ===== CANVAS ALWAYS FULLSCREEN ===== */
+#jeCanvas{
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* keep all content above canvas */
+body > *:not(#jeCanvas){ position: relative; z-index: 1; }
+
+/* ===== HERO and FOOTER: show canvas but keep readability ===== */
+.hero{
+  position: relative;
+  /* deja ver el canvas */
+  background: transparent;
+}
+
+/* overlay oscuro para que el texto se lea */
+.hero::before{
+  background: linear-gradient(
+    110deg,
+    rgba(13,31,80),
+    rgba(31,60,136)
+  ) !important;
+}
+
+/* asegura contenido del hero por encima del overlay */
+.hero > .container{ position: relative; z-index: 1; }
+
+.footer{
+  position: relative;
+  background: transparent !important;
+  color:#fff;
+}
+
+.footer::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: rgba(11,23,60,0.90); /* oscurece para leer */
+  z-index:0;
+}
+
+.footer > .container{ position: relative; z-index: 1; }
+
+/* ===== Mobile panel visible over canvas ===== */
+.mobile-panel{
+  background: rgba(13,31,80,0.96);
+}
+
+/* ===== FORCE FIXED TOPBAR + REMOVE WHITE OVERLAY ISSUES ===== */
+
+/* Canvas SIEMPRE detrás */
+#jeCanvas{
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background: transparent !important;   /* <- evita “recuadro blanco” */
+}
+
+/* Topbar SIEMPRE arriba */
+.topbar{
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 9999 !important;            /* <- por encima de todo */
+  background: rgba(13,31,80,0.96) !important;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 24px rgba(0,0,0,.16);
+}
+
+/* Asegura que el contenido no se meta debajo del menú fijo */
+body{
+  padding-top: 78px !important;        /* ajusta si el menú es más alto/bajo */
+}
+
+/* Evita que overlays (hero/footer ::before) se monten encima del menú */
+.hero::before,
+.footer::before{
+  z-index: 0 !important;
+}
+.hero,
+.footer{
+  z-index: 1 !important;
+}
+.topbar *{
+  position: relative;
+  z-index: 10000;
+}
+
+/* Links legibles */
+.menu a, .lang a, .mobile-panel a{
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.45);
+}
+
+/* Resaltado activo */
+.menu a.active,
+.mobile-panel a.active{
+  background: rgba(255,255,255,0.16) !important;
+  border: 1px solid rgba(255,255,255,0.25) !important;
+  border-radius: 12px;
+}
+
+/* Idioma activo */
+.lang a.active,
+.mobile-lang a.active{
+  background: rgba(255,255,255,0.20) !important;
+  border: 1px solid rgba(255,255,255,0.50) !important;
+  border-radius: 12px;
+  font-weight: 800 !important;
+}
+
+/* FIX gap blanco entre topbar y hero */
+:root { --topbar-h: 78px; }           /* mismo valor que body padding-top */
+
+/* body empuja el contenido, pero no queremos ver "blanco" */
+body { background: transparent !important; padding-top: var(--topbar-h) !important; }
+
+/* el hero debe empezar pegado al topbar */
+/* HERO visible below fixed topbar */
+.hero{
+  position: relative;
+  margin-top: 0 !important;                    /* <- elimina el truco que lo oculta */
+  padding-top: 64px !important;
+  padding-bottom: 64px !important;
+  color:#fff;
+  background: transparent !important;          /* deja ver el canvas */
+}
+
+/* Overlay oscuro para legibilidad (sin tapar el canvas) */
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background: linear-gradient(
+    110deg,
+    rgba(13,31,80,0.65),
+    rgba(31,60,136,0.65)
+  );
+}
+.hero > .container{ position: relative; z-index: 1; }
+
+
+/* si tienes algún margin-top en el primer section, elimínalo */
+.section:first-of-type { margin-top: 0 !important; }
+
+/* Ensure no white gap under fixed topbar */
+html, body { background: transparent !important; }
+
+/* The area "behind" the fixed topbar should look like the hero (dark) */
+.topbar{
+  background: rgba(13,31,80,0.98) !important;
+}
+
+/* Make the very top of the hero start immediately after the topbar */
+.hero{
+  padding-top: 64px !important;
+}
+
+/* If you still see a thin line: remove borders/shadows that can look like a divider */
+.topbar { border-bottom: 0 !important; }
+
+
+/* 1) No white anywhere */
+html, body { background: transparent !important; }
+
+/* 2) Menu fixed + exact height */
+:root { --topbar-h: 78px; }  /* si cambia, se ajusta solo en JS abajo */
+
+.topbar{
+  position: fixed !important;
+  top: 0; left: 0; right: 0;
+  height: var(--topbar-h) !important;
+  z-index: 9999 !important;
+  background: rgba(13,31,80,0.98) !important;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 18px rgba(0,0,0,.14) !important; /* menos “línea” */
+  border-bottom: 0 !important;
+}
+
+/* 3) Empuja el contenido debajo del menú fijo */
+body{ padding-top: var(--topbar-h) !important; }
+
+/* 4) Hero: NO uses margin-top negativo (eso causa gaps) */
+.hero{
+  margin-top: 0 !important;
+  background: transparent !important;
+}
+
+/* 5) Overlay del hero para legibilidad, pero dejando ver el canvas */
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background: linear-gradient(
+    110deg,
+    rgba(13,31,80,0.80),
+    rgba(31,60,136,0.80)
+  ) !important;
+}
+.hero > .container{ position: relative; z-index: 1; }
